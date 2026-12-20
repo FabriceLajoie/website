@@ -10,41 +10,43 @@ interface Partner {
     //description?: string; Not used présentement
 }
 
+type PartnerTier = "officiel" | "diamant" | "platine" | "or" | "argent" | "bronze" | "autre";
+type PartnerCardSize = "featured" | "large" | "medium" | "small" | "compact";
+
 const Partners = () => {
     // Define the partner tiers and their respective logos
-    const partners: Map<string, Partner[]> = new Map();
+    const partners: Map<PartnerTier, Partner[]> = new Map();
     partners.set("diamant", [
-        // { name: "Hatch", logo: "hatch.png", },
-        // { name: "Pratt", logo: "pratt.png" },
-        // { name: "UQTR", logo: "uqtr.png" },
     ]);
     partners.set("platine", [
-        // { name: "Fempro", logo: "fempro.png" },
     ]);
     partners.set("or", [
-        // { name: "Ordre des ingénieurs du Québec (OIQ)", logo: "oiq.png"},
-        // { name: "Association générale des étudiants hors campus de l'UQTR (AGEHC)", logo: "agehc.png" },
+        { name: "Hatch", logo: "Hatch_couleur.png" },
+        { name: "Pratt & Whitney", logo: "PrattWhitney_noir.png" },
+        { name: "Ordre des ingénieurs du Québec (OIQ)", logo: "OIQ_noir.png"},
+        { name: "Adria Power Systems", logo: "Adria_couleur.png" },
     ]);
     partners.set("argent", [
-        // { name: "Loto-Québec", logo: "lotoquebec.png" },
-        // { name: "EXCELPRO / GÉNIK", logo: "excelpro.png" },
-        // { name: "EXP", logo: "exp.png" },
+        { name: "BBA", logo: "BBA_couleur.png" },
+        { name: "Stantec", logo: "Stantec_couleur.png" },
+        { name: "Groupe ADF", logo: "ADF_couleur.png" },
+        { name: "ExcelPro", logo: "ExcelPro_noir.png" },
     ]);
     partners.set("bronze", [
-        // { name: "Microbird", logo: "microbird.svg" },
-        // { name: "Regroupement étudiant en Ingénierie de Drummondville (RÉID)", logo: "reid.webp" },
+        { name: "Soucy", logo: "Soucy_couleur.png" },
+        { name: "MDA", logo: "MDA_noir.png" },
+        { name: "Micro Bird", logo: "MicroBird_3D_couleur.png" },
+        { name: "Alto", logo: "Alto_couleur.png" },
     ]);
     partners.set("officiel", [
         { name: "Genium360", logo: "genium360.png"}
     ]);
 
     partners.set("autre", [
-        // { name: "Alten", logo: "alten.svg" },
-        // { name: "Fondation UQTR", logo: "fondation.png" },
-        // { name: "École d'ingénierie UQTR", logo: "ecole_ingenierie_uqtr.png" },
-        // { name: "BBA", logo: "bba.png" },
-        // { name: "Premier Tech", logo: "premiertech.png" },
-        // { name: "Machinex", logo: "machinex.png" },
+        { name: "UQAR", logo: "UQAR_couleur.png" },
+        { name: "Fondation UQAR", logo: "FondationUQAR_couleur.png" },
+        { name: "CREIQ", logo: "CREIQ_couleur.png" },
+        { name: "RGEGR", logo: "RGEGR_couleur.png" },
     ]);
 
     const description: any = {
@@ -54,10 +56,10 @@ const Partners = () => {
     }
 
     // Order of tiers to display
-    const tiers = ["officiel", "diamant", "platine", "or", "argent", "bronze", "autre"]
+    const tiers: PartnerTier[] = ["officiel", "diamant", "platine", "or", "argent", "bronze", "autre"]
 
     // Titles for each tier
-    const tierTitles: any = {
+    const tierTitles: Record<PartnerTier, string> = {
         diamant: "Partenaires Diamant",
         platine: "Partenaires Platine",
         or: "Partenaires Or",
@@ -65,6 +67,16 @@ const Partners = () => {
         bronze: "Partenaires Bronze",
         autre: "Partenaires",
         officiel: "Partenaires Officiel",
+    }
+
+    const tierPresentation: Record<PartnerTier, { cardSize: PartnerCardSize; headingSize: string }> = {
+        officiel: { cardSize: "featured", headingSize: "text-3xl" },
+        diamant: { cardSize: "large", headingSize: "text-3xl" },
+        platine: { cardSize: "large", headingSize: "text-2xl" },
+        or: { cardSize: "medium", headingSize: "text-2xl" },
+        argent: { cardSize: "small", headingSize: "text-xl" },
+        bronze: { cardSize: "small", headingSize: "text-xl" },
+        autre: { cardSize: "compact", headingSize: "text-lg" },
     }
 
     return (
@@ -105,13 +117,13 @@ const Partners = () => {
                             // Only display the tier if there are partners in it
                             partners.get(tier) && partners.get(tier)!.length > 0 ? (
                                 <div class="flex flex-col gap-4 items-center justify-center items-center">
-                                    <h2 class="text-2xl font-bold">
+                                    <h2 class={`${tierPresentation[tier].headingSize} font-bold`}>
                                         {tierTitles[tier]}
                                     </h2>
                                     <div class="flex flex-wrap gap-8 justify-center items-center">
                                         {partners.get(tier)?.map((partner: Partner) => (
                                             <PartnerCard 
-                                            small={false} 
+                                            size={tierPresentation[tier].cardSize}
                                             img={"/partners/" + tier + "/" + partner.logo} 
                                             extra_classes=" tooltip" name={partner.name} 
                                             link={description[partner.logo] ? ("/partners/" + description[partner.logo]) : undefined}/>
