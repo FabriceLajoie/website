@@ -28,191 +28,180 @@ const Team = () => {
     }, [locale]);
     
     let team : Presidents[] = [
-        // {
-        //     name: "Marc-André Baril",
-        //     role: "roles.president",
-        //     image: "/team/co/baril.jpg",
-        //     email: "mabaril@cqi-qec.qc.ca"
-        // },
-        // {
-        //     name: "Britany Lévesque",
-        //     role: "roles.vicePresidentLogisticsF",
-        //     image: "/team/co/levesque.jpg",
-        //     email: "blevesque@cqi-qec.qc.ca"
-        // },
-        // {
-        //     name: "Alexandrine Ducharme",
-        //     role: "roles.vicePresidentCompetitionsF",
-        //     image: "/team/co/ducharme.jpg",
-        //     email: "aducharme@cqi-qec.qc.ca"
-        // },
-        // {
-        //     name: "Dahly Ann Smith",
-        //     role: "roles.vicePresidentCommunicationsF",
-        //     image: "/team/co/smith.jpg",
-        //     email: "dasmith@cqi-qec.qc.ca"
-        // },
-        // {
-        //     name: "Gabriel Lapointe",
-        //     role: "roles.vicePresidentPartnerships",
-        //     image: "/team/co/lapointe.jpg",
-        //     email: "glapointe@cqi-qec.qc.ca"
-        // },
-        // {
-        //     name: "Juliane Barrette",
-        //     role: "roles.vicePresidentSocialConscienceF",
-        //     image: "/team/co/barette.jpg",
-        //     email: "jbarrette@cqi-qec.qc.ca"
-        // },
-        // {
-        //     name: "Jacob Rioux",
-        //     role: "roles.treasurer",
-        //     email: "jrioux@cqi-qec.qc.ca",
-        //     image: "/team/co/rioux.jpg"
-        // },
-        // {
-        //     name:"Sarah Roberge",
-        //     role: "roles.vpAdmin",
-        //     image: "/team/co/roberge.jpg",
-        // },
+        {
+            name: "Louis-Xavier Leroueil",
+            role: "roles.president",
+            image: "/team/co/Louis-Xavier Leroueil - Président.jpg"
+        },
+        {
+            name: "Mia Mercure",
+            role: "roles.vicePresidentLogisticsF",
+            image: "/team/co/Mia Mercure - VP Logistique UQAR.jpg",
+        },
+        {
+            name: "Léonard Bertin",
+            role: "roles.vicePresidentLogisticsMedia",
+            image: "/team/co/Léonard Bertin - VP Logistique Axemedia.jpg",
+        },        
+        {
+            name: "Dorian Morleghem",
+            role: "roles.vicePresidentLogisticsShow",
+            image: "/team/co/Dorian Morleghem - VP Logistique spectacle.jpg",
+        },
+        {
+            name: "Pierre-Olivier Leroueil",
+            role: "roles.vicePresidentCompetitions",
+            image: "/team/co/Pierre-Olivier Leroueil - VP Compétition.jpg",
+        },
+        {
+            name: "Mélina Mongrain",
+            role: "roles.vicePresidentCommunicationsF",
+            image: "/team/co/Mélina Mongrain - VP Communication.jpg",
+        },
+        {
+            name: "Benjamin Ratté",
+            role: "roles.vicePresidentPartnerships",
+            image: "/team/co/Benjamin Ratté - VP Partenariat.jpg",
+        },
+        {
+            name: "Clémence Beaulieu-Roberge",
+            role: "roles.vicePresidentSocialConscienceF",
+            image: "/team/co/Clémence Beaulieu-Roberge - VP Conscience sociale.jpg",
+        },
+        {
+            name: "Céline Nicolas",
+            role: "roles.treasurer",
+            image: "/team/co/Céline Nicolas - VP Finance.jpg"
+        },
+        {
+            name: "Yohan Lefebvre",
+            role: "roles.adjtreasurer",
+            image: "/team/co/Yohan Lefebvre - Adjoint aux finances.jpg"
+        },
+        {
+            name:"Noémie Trahan",
+            role: "roles.vpChief",
+            image: "/team/co/Noémie Trahan - VP Chef.jpg",
+        },
+        {
+            name:"Camille Pâquet",
+            role: "roles.vpVolunteers",
+            image: "/team/co/Camille Pâquet - VP Bénévole.jpg",
+        },
     ]
 
     const director: Director[] = [
-        // {
-        //     name:"Émy Désaulniers",
-        //     role: "roles.directorLogisticsF",
-        //     image: "desaulniers.jpg",
-        // },
-        // {
-        //     name:"Jérôme Lussier",
-        //     role: "roles.directorVolunteers",
-        //     image: "tyrone.jpg",
-        // },
-        // {
-        //     name: "Isaac Soucy",
-        //     role: "roles.directorVolunteers",
-        //     image: "soucy.jpg",
-        // },
-        // {
-        //     name: "Rémi Drouin",
-        //     role: "roles.directorTechnical",
-        //     image: "drouin.jpg",
-        // },
-        // {
-        //     name: "Cassie-Anais Savoie",
-        //     role: "roles.directorEventsF",
-        //     image: "cassie.jpg",
-        // },
-        // {
-        //     name: "Sunnee Chevalier",
-        //     role: "roles.directorWebsite",
-        //     image: "chevalier.jpg",
-        // },
-        // {
-        //     name: "Joanie Théroux",
-        //     role: "roles.coordinatorJuniorSeniorF",
-        //     image: "theroux.jpg",
-        // },
-        // {
-        //     name: "Médéric Chalifour",
-        //     role: "roles.directorSenior",
-        //     image: "chalifour.jpg",
-        // },
-        // {
-        //     name: "Pierre-Olivier Leroueil",
-        //     role: "roles.directorSenior",
-        //     image: "leroueil.jpg",
-        // },
-        // {
-        //     name: "Alexandre Boucher",
-        //     role: "roles.directorJunior",
-        //     image: "boucher.jpg",
-        // },
-        // {
-        //     name: "Zachary Désaulniers",
-        //     role: "roles.directorJunior",
-        //     image: "deso.jpg",
-        // },
-        // {
-        //     name: "Dylan Renaud",
-        //     role: "roles.directorReengineering",
-        //     image: "renaud.jpg",
-        // },
-        // {
-        //     name: "Antoine Gamache",
-        //     role: "roles.directorReengineering",
-        //     image: "gamache.jpg",
-        // },
-        // {
-        //     name: "Nicolas Payeur",
-        //     role: "roles.directorPuzzleHero",
-        //     image: "payeur.jpg",
-        // },
-        // {
-        //     name: "Émile Reny-Déry",
-        //     role: "roles.directorPuzzleHero",
-        //     image: "reny-dery.jpg",
-        // },
-        // {
-        //     name: "Antony Martel",
-        //     role: "roles.directorPuzzleHero",
-        //     image: "martel.jpg",
-        // },
-        // {
-        //     name: "Justin Héroux",
-        //     role: "roles.directorInnovativeDesign",
-        //     image: "heroux.jpg",
-        // },
-        // {
-        //     name: "Jean-Christophe Anctil",
-        //     role: "roles.directorInnovativeDesign",
-        //     image: "anctil.jpg",
-        // },
-        // {
-        //     name: "Philippine Grimont",
-        //     role: "roles.directorConsultingEngineeringF",
-        //     image: "grimont.jpg",
-        // },
-        // {
-        //     name: "Laure Jalbert-Drouin",
-        //     role: "roles.directorConsultingEngineeringF",
-        //     image: "laure.jpg",
-        // },
-        // {
-        //     name: "Nathaniel Girard",
-        //     role: "roles.directorProgramming",
-        //     image: "nate.jpg",
-        // },
-        // {
-        //     name: "Marc-Anthony Girard",
-        //     role: "roles.directorProgramming",
-        //     image: "girard.jpg",
-        // },
-        // {
-        //     name: "Samuel Côté",
-        //     role: "roles.directorProgramming",
-        //     image: "cote.jpg",
-        // },
-        // {
-        //     name: "Samuel Grenier",
-        //     role: "roles.directorProgramming",
-        //     image: "grenier.jpg",
-        // },
-        // {
-        //     name: "William Sylvain",
-        //     role: "roles.directorGraduateStudies",
-        //     image: "sylvain.jpg",
-        // },
-        // {
-        //     name: "Justine Major",
-        //     role: "roles.directorScientificCommunicationF",
-        //     image: "major.jpg",
-        // },
-        // {
-        //     name: "Ghita Lemrini",
-        //     role: "roles.directorDebateF",
-        //     image: "lemrini.jpg",
-        // },
+
+        {
+            name: "Vincent Lévesque",
+            role: "roles.directorSenior",
+            image: "Vincent Lévesque - Directeur Conception senior.jpg",
+        },
+        {
+            name: "Xavier Ouellet",
+            role: "roles.directorSenior",
+            image: "Xavier Ouellet - Directeur Conception senior.jpg",
+        },
+        {
+            name: "Florent Nicole",
+            role: "roles.directorSenior",
+            image: "Florent Nicole - Directeur Conception senior.jpg",
+        },
+        {
+            name: "Émily St-Onge",
+            role: "roles.directorJuniorF",
+            image: "Émily St-Onge - Directrice Conception junior.jpg",
+        },
+        {
+            name: "Charles-Antoine April",
+            role: "roles.directorJunior",
+            image: "Charles-Antoine April - Directeur Conception junior.jpg",
+        },
+        {
+            name: "Frédéric Caron",
+            role: "roles.directorJunior",
+            image: "Frédéric Caron - Directeur Conception junior.jpg",
+        },
+        {
+            name: "Alexandre Gagnon",
+            role: "roles.directorDebate",
+            image: "Alexandre Gagnon - Directeur Débats oratoires.png",
+        },
+        {
+            name: "Marilou Dallaire",
+            role: "roles.directorReengineeringF",
+            image: "Marilou Dallaire - Directrice Réingénierie.jpg",
+        },
+        {
+            name: "Nicolas-Angelo Colangelo",
+            role: "roles.directorReengineering",
+            image: "Nicolas-Angelo Colangelo - Directeur Réingénierie.jpg",
+        },
+        {
+            name: "Tom Lagarde",
+            role: "roles.directorConsultingEngineering",
+            image: "Tom Lagarde - Directeur Génie-conseil.jpg",
+        },
+        {
+            name: "Maxime Goulet",
+            role: "roles.directorConsultingEngineering",
+            image: "Maxime Goulet - Directeur Génie-conseil.jpg",
+        },
+        {
+            name: "Jules Labreche",
+            role: "roles.directorScientificCommunication",
+            image: "Jules Labreche - Directeur Communication scientifique.jpg",
+        },
+        {
+            name: "Jonathan Bouchard",
+            role: "roles.directorProgramming",
+            image: "Jonathan Bouchard - Directeur Programmation.jpg",
+        },
+        {
+            name: "Vincent Laferrière",
+            role: "roles.directorProgramming",
+            image: "Vincent Laferrière - Directeur Programmation.png",
+        },
+        {
+            name: "Jean-Frederic Gauron",
+            role: "roles.directorProgramming",
+            image: "Jean-Frederic Gauron - Directeur Programmation.jpg",
+        },
+        {
+            name: "Alexandre Ondet",
+            role: "roles.directorProgramming",
+            image: "Alexandre Ondet - Directeur Programmation.jpg",
+        },
+        {
+            name: "Isabelle Crépeau",
+            role: "roles.directorInnovativeDesignF",
+            image: "Isabelle Crépeau - Directrice Conception innovatrice.jpg",
+        },
+        {
+            name: "Irenka van der Star",
+            role: "roles.directorGraduateStudiesF",
+            image: "Irenka van der Star - Directrice Cycle supérieur.jpg",
+        },
+        {
+            name: "Charles-Olivier Faucher",
+            role: "roles.directorPuzzleHero",
+            image: "Charles-Olivier Faucher - Directeur Puzzle Hero.jpg",
+        },
+        {
+            name: "Guillaume Langlois",
+            role: "roles.directorPuzzleHero",
+            image: "Guillaume Langlois - Directeur Puzzle Hero.png",
+        },
+        {
+            name: "Rémi Drouin",
+            role: "roles.directorDiscord",
+            image: "Rémi Drouin - Directeur Discord.jpg",
+        },
+        {
+            name: "Fabrice Lajoie",
+            role: "roles.directorWebsite",
+            image: "Fabrice Lajoie - Directeur Site.jpg",
+        },
     ]
 
     return (
